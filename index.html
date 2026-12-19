@@ -3,9 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prompt Master — AI Video Prompts Daily</title>
-<meta name="description" content="Prompt Master — Daily AI Video Prompts. Copy, Paste, Create. Funny animal, baby goat, monkey comedy, horror, anime, cartoon and more original copy-paste ready prompts.">
-<meta name="keywords" content="AI video prompts, prompt master, funny animal prompts, baby goat prompts, monkey comedy, horror prompts, anime prompts, copy paste prompts">
+<title>Prompt Master — Trending AI Video Prompts 2026 | Google Flow & Veo 3 Copy Paste Prompts</title>
+<meta name="description" content="Prompt Master — trending AI video prompts 2026. Google Flow prompts, Veo 3 prompts, viral animal video prompts, funny baby goat and monkey comedy copy paste prompts. Copy, Paste, Create.">
+<meta name="keywords" content="AI video prompts, Google Flow prompts, Veo 3 prompts, viral animal video prompt, copy paste prompts, trending prompts 2026, viral reel prompt, funny animal prompts, baby goat prompts, monkey comedy prompt, horror AI prompt, anime AI prompt, talking object prompt, transformation prompt">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://promptmasterai.github.io/">
+<meta property="og:url" content="https://promptmasterai.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Prompt Master — AI Video Prompts Daily">
+<meta name="twitter:description" content="Trending AI video prompts 2026 — Google Flow, Veo 3, viral animal and copy paste prompts.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Prompt Master","url":"https://promptmasterai.github.io/","description":"Daily trending AI video prompts — Google Flow prompts, Veo 3 prompts, viral animal video prompts and copy paste prompts.","potentialAction":{"@type":"SearchAction","target":"https://promptmasterai.github.io/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <meta property="og:title" content="Prompt Master — AI Video Prompts Daily">
 <meta property="og:description" content="Daily AI Video Prompts — Copy, Paste, Create. All categories, copy-paste ready.">
 <meta property="og:type" content="website">
@@ -85,6 +92,20 @@
   @media(min-width:701px){body{padding-bottom:24px}}
   .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);z-index:70;background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.25s}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* Card thumbnails */
+  .thumb{height:150px;border-radius:18px;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:14px}
+  .thumb .scene{font-size:4.2rem;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28));z-index:1}
+  .thumb::before,.thumb::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.22)}
+  .thumb::before{width:150px;height:150px;top:-70px;right:-40px}
+  .thumb::after{width:90px;height:90px;bottom:-45px;left:-25px}
+  .thumb .play{position:absolute;bottom:10px;right:12px;z-index:2;background:rgba(0,0,0,.45);color:#fff;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px}
+  .thumb .hot{position:absolute;top:10px;left:12px;z-index:2;background:#ff3b30;color:#fff;font-size:.7rem;font-weight:900;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+  /* Trending + search tags */
+  .trending-head{display:flex;align-items:center;gap:10px}
+  .search-tags{display:flex;flex-wrap:wrap;gap:9px}
+  .stag{border:2px solid #e4e0ff;background:#fff;color:var(--purple);font-family:inherit;font-weight:700;font-size:.85rem;padding:8px 15px;border-radius:999px;cursor:pointer}
+  .stag:hover{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;border-color:transparent}
 </style>
 </head>
 <body id="top">
@@ -103,7 +124,7 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <h1>Prompt Master — AI Video Prompts Daily</h1>
+    <h1>Trending AI Video Prompts 2026 — Copy, Paste, Create</h1>
     <p>Daily AI Video Prompts — Copy, Paste, Create. Funny animal, baby goat, monkey comedy, horror, anime, cartoon and more. Every prompt is original and copy-paste ready.</p>
     <div class="searchbar">
       <span>🔍</span>
@@ -112,7 +133,7 @@
     </div>
     <div class="stats">
       <div><b id="statPrompts">20</b>Prompts</div>
-      <div><b>10</b>Categories</div>
+      <div><b id="statCats">11</b>Categories</div>
       <div><b>100%</b>Copy-Paste Ready</div>
     </div>
   </div>
@@ -123,8 +144,21 @@
 </div>
 
 <main>
+<section aria-label="Trending AI video prompts">
   <div class="section-head">
-    <h2 id="gridTitle">All Prompts</h2>
+    <h2 class="trending-head">🔥 Trending Now — Viral AI Video Prompts</h2>
+    <span class="count" id="trendingCount"></span>
+  </div>
+  <div class="grid" id="trendingGrid"></div>
+</section>
+
+<section aria-label="Trending searches">
+  <div class="section-head"><h2>🔎 Trending Searches</h2></div>
+  <div class="search-tags" id="searchTags" style="max-width:1120px;margin:0 auto;padding:0 16px 8px"></div>
+</section>
+
+  <div class="section-head">
+    <h2 id="gridTitle">All AI Video Prompts — Google Flow &amp; Veo 3 Copy Paste Prompts</h2>
     <span class="count" id="resultCount"></span>
   </div>
   <div class="grid" id="grid"></div>
@@ -152,12 +186,38 @@
 
 <script>
 const CATEGORIES = [
-  "Funny Animal","Baby Goat","Monkey Comedy","Horror","Anime",
+  "Trending","Funny Animal","Baby Goat","Monkey Comedy","Horror","Anime",
   "Cartoon","Nature & Wildlife","Kids & Family","Comedy & Entertainment","Historical"
 ];
 
 /* All prompts below are original, written for Prompt Master. */
 const PROMPTS = [
+  // Trending Now (original prompts, trending formats Dec 2026)
+  {cat:"Trending",emoji:"🗣️🍎",title:"Talking Apple Complains About the Fridge — Viral AI Video Prompt",
+   text:"Photorealistic vertical 9:16 AI video, cozy kitchen interior, soft morning light, no text, no watermark. Exactly one shiny red apple sitting on a kitchen counter suddenly grows a cute expressive face and talks directly to the camera in a funny complaining voice about being left in the cold fridge all night, while a banana beside it nods in agreement. The camera stays still, close enough to see every facial expression, the apple wobbles angrily then smiles at the end. Clear lip-sync, natural kitchen sounds, pure surreal comedy."},
+  {cat:"Trending",emoji:"🐛🦋",title:"Caterpillar to Butterfly Transformation — Google Flow Prompt",
+   text:"Cinematic macro nature video, vertical 9:16, golden sunrise in a flower garden, no text, no watermark. Exactly one green caterpillar on a leaf slowly wraps itself in a glowing cocoon, the cocoon pulses with soft light, then cracks open and a beautiful blue butterfly with sparkling wings emerges, dries its wings in the sunlight and flies up over the flowers. Smooth before-and-after transformation in one continuous shot, gentle nature sounds and soft magical chimes, no dialogue."},
+  {cat:"Trending",emoji:"🐠🎩",title:"Goldfish in a Tiny Hat Goes to Work — Surreal Humor Veo 3 Prompt",
+   text:"Surreal photorealistic comedy video, vertical 9:16, bright modern office, no text, no watermark. Exactly one orange goldfish wearing a tiny black top hat and carrying a miniature briefcase swims through the air between office desks like it is late for work, coworkers glance up casually as if this is normal, the goldfish stops at a tiny desk, opens the briefcase and nods seriously at the camera. Deadpan surreal humor, real office sounds, no dialogue."},
+  {cat:"Trending",emoji:"🚪🐻",title:"Bear Rings the Doorbell at Night — Doorbell Cam AI Video Prompt",
+   text:"Realistic doorbell camera footage, vertical 9:16, fisheye wide-angle lens, night vision porch view with timestamp-free clean image, no text, no watermark. Exactly one brown bear walks up the porch steps, stands on its hind legs, presses the doorbell with one paw, then sits down politely and waits, looking straight into the doorbell camera and tilting its head. Porch light flickers on, the bear waves one paw and ambles away into the dark. Authentic doorbell-cam look, quiet night sounds, no dialogue."},
+  {cat:"Trending",emoji:"🌀🍩",title:"Satisfying Donut Glaze Loop — Viral Reel Prompt",
+   text:"Ultra-satisfying seamless loop video, vertical 9:16, bright pastel bakery background, soft studio light, no text, no watermark. Exactly one perfect donut rotates slowly while glossy pink glaze pours over it in a smooth spiral, rainbow sprinkles rain down and stick evenly, the donut completes one full turn and returns to the exact starting frame so the video loops forever without a visible cut. Hypnotic smooth motion, gentle ASMR pouring sounds, no dialogue."},
+  {cat:"Trending",emoji:"🦁👨‍👩‍👧",title:"Lion Family Morning Surprise Story — Animal Story Copy Paste Prompt",
+   text:"Photorealistic anthropomorphic animal story video, vertical 9:16, warm savanna home interior at sunrise, no text, no watermark. An original lion family: a kind lion father in a simple shirt, a lion mother in a colorful scarf, and exactly two small lion cubs. The cubs tiptoe in carrying a tiny breakfast tray to surprise their parents, one cub trips softly onto a cushion, everyone laughs, and the father hugs both cubs. Emotional family storytelling, expressive faces, natural home sounds, gentle background music, no dialogue."},
+  {cat:"Trending",emoji:"🤳🌲",title:"Forest Creature Vlog Selfie POV — Trending AI Video Prompt",
+   text:"Raw handheld smartphone selfie POV video, vertical 9:16, misty pine forest morning, natural light, no text, no watermark. A tall friendly shaggy forest creature holds the phone at arm's length vlogging like a travel influencer, walking a forest trail, pointing at a waterfall behind it, giving a thumbs up and grinning at the lens while birds chirp. Slight handheld shake, realistic fur and breath in the cold air, cheerful creature grunts only, no human dialogue."},
+  {cat:"Trending",emoji:"🐱🏅",title:"Cat Olympics Long Jump Final — Funny Animal Google Flow Prompt",
+   text:"Photorealistic sports broadcast style video, vertical 9:16, tiny Olympic stadium for cats, bright floodlights, no text, no watermark. Exactly one orange tabby cat athlete wearing a small numbered sports vest sprints down a miniature runway, leaps into a long jump over a sand pit, lands perfectly, and raises both paws in victory while a crowd of cats in the stands cheers and waves tiny flags. Dramatic slow-motion jump, real crowd cheering sounds, no dialogue."},
+  {cat:"Trending",emoji:"🎧🍯",title:"Honeycomb ASMR Crunch — AI ASMR Veo 3 Prompt",
+   text:"Extreme close-up ASMR video, vertical 9:16, warm golden light, shallow depth of field, no text, no watermark. A wooden honey dipper slowly lifts thick golden honey from a fresh honeycomb, long glossy strands stretch and fold back in slow motion, then a crisp piece of honeycomb is gently pressed and cracks with a satisfying crunch. Rich detailed ASMR sounds only, dripping, stretching and crunching, absolutely no dialogue or music."},
+  {cat:"Trending",emoji:"❄️🌸",title:"Winter to Spring Season Transition — Viral Transition Prompt",
+   text:"Cinematic season transition video, vertical 9:16, exactly one old oak tree in a quiet meadow, locked-off camera, no text, no watermark. The scene begins in deep winter with snow-covered branches, then in one smooth magical transition the snow melts, green leaves burst out, pink blossoms open, butterflies appear and warm sunlight floods the meadow, ending in full spring. Seamless morphing transition, soft wind and birdsong fading in, no dialogue."},
+  {cat:"Trending",emoji:"⛄💃",title:"Snowfall Dance Under Street Lights — Trending Reel Prompt",
+   text:"Dreamy cinematic video, vertical 9:16, quiet snowy street at blue-hour dusk, warm street lights glowing through falling snow, no text, no watermark. A young woman in a red winter coat and scarf dances joyfully alone under a street light, spinning slowly with arms open as snowflakes swirl around her, her breath visible in the cold air, footprints tracing circles in fresh snow. Slow graceful movement, soft piano music, no dialogue."},
+  {cat:"Trending",emoji:"⚡🐐",title:"One-Second Hook Baby Goat Stares at Camera — Viral Hook Prompt",
+   text:"Raw smartphone capture, vertical 9:16, green farmyard, natural daylight, no text, no watermark. The video opens with an instant one-second hook: exactly one tiny white baby goat suddenly pops its head up right in front of the camera staring with huge curious eyes, then hops backward, does a happy spin, and bounces away to join two other tiny baby goats, one brown and one light tan, playing near a wooden fence. Camera a bit far after the hook, whole scene visible, real farmyard sounds and bleating, no spoken dialogue."},
+
   // Funny Animal
   {cat:"Funny Animal",title:"Cat vs Cucumber Surprise in the Kitchen",
    text:"Raw smartphone capture, real camera footage, vertical 9:16, bright kitchen daylight. Camera a bit far away, wide shot, whole scene visible, no zoom, no close-ups, no cuts, no text, no watermark. Exactly one orange cat walks to its food bowl, notices a green cucumber placed behind it, jumps straight up in surprise, lands safely on all fours, then slowly pats the cucumber with one paw while the owner laughs off-camera. Natural kitchen sounds and laughter, no spoken dialogue. Gentle funny comedy, nobody is hurt."},
@@ -229,6 +289,7 @@ const toast = document.getElementById('toast');
 let activeCategory = 'All';
 
 document.getElementById('statPrompts').textContent = PROMPTS.length;
+document.getElementById('statCats').textContent = CATEGORIES.length;
 
 /* Build category chips */
 ['All', ...CATEGORIES].forEach(name => {
@@ -251,6 +312,50 @@ CATEGORIES.forEach(name => {
   s.textContent = name;
   aboutTags.appendChild(s);
 });
+
+
+/* Card thumbnails: inline SVG gradient illustration + scene emoji, self-contained */
+const CAT_STYLE = {
+  "Trending":["#ff3b30","#ff9500","🔥"],
+  "Funny Animal":["#f59e0b","#ef4444","🐾"],
+  "Baby Goat":["#22c55e","#06b6d4","🐐"],
+  "Monkey Comedy":["#a855f7","#ec4899","🐒"],
+  "Horror":["#111827","#4c1d95","🔦"],
+  "Anime":["#f97316","#db2777","⚔️"],
+  "Cartoon":["#38bdf8","#818cf8","🎈"],
+  "Nature & Wildlife":["#059669","#84cc16","🌿"],
+  "Kids & Family":["#fb7185","#fbbf24","🏠"],
+  "Comedy & Entertainment":["#eab308","#f97316","😂"],
+  "Historical":["#92400e","#d97706","🏛️"]
+};
+const TITLE_EMOJI = [
+  ["Cucumber","🐱🥒"],["Sandwich","🐶🥪"],["Leaves","🐐🍃"],["Shoulder","🐐🧑"],
+  ["Backflip","🐒🤸"],["Kung Fu","🐒🥋"],["Cave","🔦👀"],["Orb","🔵🌲"],
+  ["Ninja","🥷🌅"],["Magical Girl","🌸✨"],["Ice Cream","🍦🏃"],["Robot","🤖💃"],
+  ["Elephant","🐘💦"],["Penguins","🐧❄️"],["Bottle-Feed","🍼🐐"],["Rocket","🚀📦"],
+  ["Barber","🐒💈"],["Grandpa","👴🕺"],["Market","🏺🌅"],["Lighthouse","🗼🌊"]
+];
+function thumbFor(p){
+  const st = CAT_STYLE[p.cat] || ["#7c3aed","#2563eb","✨"];
+  let emoji = p.emoji || st[2];
+  if(!p.emoji){ for(const [k,e] of TITLE_EMOJI){ if(p.title.includes(k)){ emoji = e; break; } } }
+  const gid = 'g' + Math.abs([...p.title].reduce((a,c)=>a*31 + c.charCodeAt(0)|0, 7));
+  const alt = p.title + ' — ' + p.cat + ' AI video prompt thumbnail, Google Flow Veo 3 copy paste prompt';
+  const div = document.createElement('div');
+  div.className = 'thumb';
+  div.setAttribute('role','img');
+  div.setAttribute('aria-label', alt);
+  div.title = alt;
+  div.innerHTML =
+    '<svg width="100%" height="100%" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0">' +
+    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="' + st[0] + '"/><stop offset="1" stop-color="' + st[1] + '"/>' +
+    '</linearGradient></defs><rect width="400" height="150" fill="url(#' + gid + ')"/></svg>' +
+    (p.cat === 'Trending' ? '<span class="hot">🔥 TRENDING</span>' : '') +
+    '<span class="scene" aria-hidden="true">' + emoji + '</span>' +
+    '<span class="play">▶ 9:16</span>';
+  return div;
+}
 
 function showToast(msg){
   toast.textContent = msg;
@@ -286,12 +391,17 @@ function render(){
     return inCat && inSearch;
   });
 
-  gridTitle.textContent = activeCategory === 'All' ? 'All Prompts' : activeCategory + ' Prompts';
+  gridTitle.textContent = activeCategory === 'All' ? 'All AI Video Prompts — Google Flow & Veo 3 Copy Paste Prompts' : activeCategory + ' AI Video Prompts';
   resultCount.textContent = list.length + (list.length === 1 ? ' prompt' : ' prompts');
   grid.innerHTML = '';
   emptyBox.style.display = list.length ? 'none' : 'block';
 
   list.forEach((p, i) => {
+    grid.appendChild(makeCard(p, i));
+  });
+}
+
+function makeCard(p, i){
     const card = document.createElement('article');
     card.className = 'card';
 
@@ -318,10 +428,33 @@ function render(){
     btn.textContent = '📋 Copy Prompt';
     btn.addEventListener('click', () => copyPrompt(p.text, btn));
 
-    card.append(top, h, block, btn);
-    grid.appendChild(card);
-  });
+    card.append(thumbFor(p), top, h, block, btn);
+    return card;
 }
+
+/* Trending Now section */
+const trendingList = PROMPTS.filter(p => p.cat === 'Trending');
+document.getElementById('trendingCount').textContent = trendingList.length + ' trending prompts';
+const trendingGrid = document.getElementById('trendingGrid');
+trendingList.forEach((p, i) => trendingGrid.appendChild(makeCard(p, i)));
+
+/* Trending Searches tag cloud */
+const TRENDING_SEARCHES = ["AI video prompts","Google Flow prompt","Veo 3 prompt","viral animal video prompt","copy paste prompt","trending prompts 2026","talking object","transformation","doorbell cam","baby goat","monkey comedy","cat olympics","ASMR","snowfall dance","creature vlog","horror prompt","anime prompt"];
+const searchTags = document.getElementById('searchTags');
+TRENDING_SEARCHES.forEach(term => {
+  const b = document.createElement('button');
+  b.className = 'stag';
+  b.type = 'button';
+  b.textContent = '🔎 ' + term;
+  b.addEventListener('click', () => {
+    searchInput.value = term.replace(/ prompt(s)?( 2026)?$/i,'').replace(/^AI video$/i,'');
+    activeCategory = 'All';
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.category === 'All'));
+    render();
+    document.getElementById('categories').scrollIntoView({behavior:'smooth'});
+  });
+  searchTags.appendChild(b);
+});
 
 searchInput.addEventListener('input', render);
 document.getElementById('searchBtn').addEventListener('click', () => {
