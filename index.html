@@ -94,8 +94,8 @@
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   /* Card thumbnails */
-  .thumb{height:150px;border-radius:18px;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:14px}
-  .thumb .scene{font-size:4.2rem;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28));z-index:1}
+  .thumb{height:190px;border-radius:18px;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:14px;background:linear-gradient(135deg,#7c3aed,#2563eb)}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;z-index:1}
   .thumb::before,.thumb::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.22)}
   .thumb::before{width:150px;height:150px;top:-70px;right:-40px}
   .thumb::after{width:90px;height:90px;bottom:-45px;left:-25px}
@@ -169,7 +169,7 @@
   <div class="about-inner">
     <h2>About Prompt Master</h2>
     <p>Prompt Master is all about AI video prompts in all categories — funny animals, baby goats, monkey comedy, horror, anime, cartoon, nature, kids &amp; family, comedy and historical scenes.</p>
-    <p>Har prompt original hai aur copy-paste ready hai. Bas prompt copy karo, apne AI video tool mein paste karo, aur video banao.</p>
+    <p>Every prompt is original and copy-paste ready. Simply copy a prompt, paste it into your AI video tool, and create your video.</p>
     <div class="tags" id="aboutTags"></div>
   </div>
 </section>
@@ -225,10 +225,10 @@ const PROMPTS = [
    text:"Raw smartphone capture, real camera footage, vertical 9:16, sunny park picnic. Camera a bit far away, wide shot, entire picnic blanket and all people visible, no zoom, no cuts, no text, no watermark. Exactly one small white dog sits politely watching, then quickly grabs one sandwich from the edge of the blanket and trots away proudly with its tail wagging while the family laughs and claps. Real park sounds and laughter, no spoken dialogue. Pure gentle comedy, zero harm."},
 
   // Baby Goat
-  {cat:"Baby Goat",title:"Three Tiny Baby Goats Jump for Leaves",
-   text:"Raw smartphone capture, real camera footage, vertical 9:16, green farmyard meadow, natural daylight. Camera a bit far away, wide shot the whole time, entire scene visible, no zoom, no close-ups, no cuts, no text, no watermark. A young boy holds a leafy green branch high in his hand. Exactly three TINY baby goats, one white, one brown, one light tan, very small, no bigger than a small puppy, jump up one by one, each eats one leaf and lands safely on the grass. Only three baby goats in the whole video, never a fourth. Real meadow sounds, goat bleating and boy laughing, no spoken dialogue."},
-  {cat:"Baby Goat",title:"Baby Goat on the Shepherd Boy's Shoulder",
-   text:"Raw unedited handheld iPhone smartphone video, vertical 9:16, beautiful green meadow, natural daylight. Camera a bit far away, wide shot, whole scene visible, no zoom, no close-ups, no cuts, no text, no watermark. A young shepherd boy in beautiful colorful traditional clothes holds a shepherd stick while two mother goats graze peacefully. Exactly two TINY baby goats, one white and one brown, play near his feet, then the white baby goat climbs up and sits on the boy's shoulder while he smiles happily. Real meadow sounds and gentle bleating, no spoken dialogue."},
+  {cat:"Baby Goat",title:"Tiny Baby Goats Hop Over Hay Bales",
+   text:"Raw smartphone capture, real camera footage, vertical 9:16, sunny green farmyard, natural daylight. Camera a bit far away, wide shot the whole time, entire scene visible, no zoom, no close-ups, no cuts, no text, no watermark. Exactly three TINY baby goats, one white, one brown and one light tan, take turns hopping over a low row of soft hay bales like a tiny obstacle course, landing safely on the grass each time and bouncing with joy. Only three baby goats in the whole video, never a fourth. Real farmyard sounds and happy bleating, no spoken dialogue."},
+  {cat:"Baby Goat",title:"Baby Goat Wears a Flower Crown",
+   text:"Raw smartphone capture, real camera footage, vertical 9:16, blooming spring meadow, soft morning light. Camera a bit far away, wide shot, whole scene visible, no zoom, no close-ups, no cuts, no text, no watermark. Exactly two TINY baby goats, one white and one brown, play among wildflowers. The white baby goat gently dips its head into a ring of daisies and lifts it like a flower crown, then prances proudly while the brown baby goat hops in a happy circle around it. Only two baby goats in the whole video, never a third. Real meadow sounds, birdsong and gentle bleating, no spoken dialogue."},
 
   // Monkey Comedy
   {cat:"Monkey Comedy",title:"Monkey Copies the Boy's Backflip",
@@ -314,7 +314,7 @@ CATEGORIES.forEach(name => {
 });
 
 
-/* Card thumbnails: inline SVG gradient illustration + scene emoji, self-contained */
+/* Card thumbnails: real image files in images/ over a category gradient */
 const CAT_STYLE = {
   "Trending":["#ff3b30","#ff9500","🔥"],
   "Funny Animal":["#f59e0b","#ef4444","🐾"],
@@ -329,30 +329,34 @@ const CAT_STYLE = {
   "Historical":["#92400e","#d97706","🏛️"]
 };
 const TITLE_EMOJI = [
-  ["Cucumber","🐱🥒"],["Sandwich","🐶🥪"],["Leaves","🐐🍃"],["Shoulder","🐐🧑"],
+  ["Cucumber","🐱🥒"],["Sandwich","🐶🥪"],["Hay Bales","🐐🌾"],["Flower Crown","🐐🌸"],
   ["Backflip","🐒🤸"],["Kung Fu","🐒🥋"],["Cave","🔦👀"],["Orb","🔵🌲"],
   ["Ninja","🥷🌅"],["Magical Girl","🌸✨"],["Ice Cream","🍦🏃"],["Robot","🤖💃"],
   ["Elephant","🐘💦"],["Penguins","🐧❄️"],["Bottle-Feed","🍼🐐"],["Rocket","🚀📦"],
   ["Barber","🐒💈"],["Grandpa","👴🕺"],["Market","🏺🌅"],["Lighthouse","🗼🌊"]
 ];
+const CAT_IMAGE = {
+  "Trending":"images/trending.webp",
+  "Monkey Comedy":"images/monkey.webp",
+  "Funny Animal":"images/monkey.webp",
+  "Comedy & Entertainment":"images/monkey.webp",
+  "Baby Goat":"images/goats.webp",
+  "Kids & Family":"images/goats.webp",
+  "Horror":"images/horror.webp",
+  "Anime":"images/horror.webp"
+};
+const ROTATE_IMAGES = ["images/trending.webp","images/monkey.webp","images/goats.webp","images/horror.webp"];
 function thumbFor(p){
   const st = CAT_STYLE[p.cat] || ["#7c3aed","#2563eb","✨"];
-  let emoji = p.emoji || st[2];
-  if(!p.emoji){ for(const [k,e] of TITLE_EMOJI){ if(p.title.includes(k)){ emoji = e; break; } } }
-  const gid = 'g' + Math.abs([...p.title].reduce((a,c)=>a*31 + c.charCodeAt(0)|0, 7));
+  const hash = Math.abs([...p.title].reduce((a,c)=>a*31 + c.charCodeAt(0)|0, 7));
+  const src = CAT_IMAGE[p.cat] || ROTATE_IMAGES[hash % ROTATE_IMAGES.length];
   const alt = p.title + ' — ' + p.cat + ' AI video prompt thumbnail, Google Flow Veo 3 copy paste prompt';
   const div = document.createElement('div');
   div.className = 'thumb';
-  div.setAttribute('role','img');
-  div.setAttribute('aria-label', alt);
-  div.title = alt;
+  div.style.background = 'linear-gradient(135deg,' + st[0] + ',' + st[1] + ')';
   div.innerHTML =
-    '<svg width="100%" height="100%" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0">' +
-    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0" stop-color="' + st[0] + '"/><stop offset="1" stop-color="' + st[1] + '"/>' +
-    '</linearGradient></defs><rect width="400" height="150" fill="url(#' + gid + ')"/></svg>' +
+    '<img src="' + src + '" alt="' + alt.replace(/"/g,'&quot;') + '" loading="lazy">' +
     (p.cat === 'Trending' ? '<span class="hot">🔥 TRENDING</span>' : '') +
-    '<span class="scene" aria-hidden="true">' + emoji + '</span>' +
     '<span class="play">▶ 9:16</span>';
   return div;
 }
