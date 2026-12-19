@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prompt Master — Trending AI Video Prompts 2026 | Google Flow & Veo 3 Copy Paste Prompts</title>
 <meta name="description" content="Prompt Master — trending AI video prompts 2026. Google Flow prompts, Veo 3 prompts, viral animal video prompts, funny baby goat and monkey comedy copy paste prompts. Copy, Paste, Create.">
-<meta name="keywords" content="AI video prompts, Google Flow prompts, Veo 3 prompts, viral animal video prompt, copy paste prompts, trending prompts 2026, viral reel prompt, funny animal prompts, baby goat prompts, monkey comedy prompt, horror AI prompt, anime AI prompt, talking object prompt, transformation prompt">
+<meta name="keywords" content="AI video prompts, Google Flow prompts, Veo 3 prompts, viral animal video prompt, copy paste prompts, trending prompts 2026, viral reel prompt, funny animal prompts, baby goat prompts, monkey comedy prompt, horror AI prompt, anime AI prompt, talking object prompt, transformation prompt, Muse AI invitation code, Muse invite code, Muse AI referral code">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://promptmasterai.github.io/">
 <meta property="og:url" content="https://promptmasterai.github.io/">
@@ -106,6 +106,17 @@
   .search-tags{display:flex;flex-wrap:wrap;gap:9px}
   .stag{border:2px solid #e4e0ff;background:#fff;color:var(--purple);font-family:inherit;font-weight:700;font-size:.85rem;padding:8px 15px;border-radius:999px;cursor:pointer}
   .stag:hover{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;border-color:transparent}
+  /* Muse AI invitation codes */
+  .invite{margin:22px auto 0;max-width:1120px;padding:0 16px}
+  .invite-inner{border-radius:32px;padding:34px 26px;text-align:center;color:#fff;background:linear-gradient(135deg,#f59e0b 0%,#ec4899 52%,var(--purple) 100%);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .invite-inner::after{content:"";position:absolute;inset:auto -60px -110px auto;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.16)}
+  .invite h2{font-size:clamp(1.4rem,4vw,2.1rem);line-height:1.2;font-weight:900;position:relative;z-index:1}
+  .invite p{margin:12px auto 22px;max-width:720px;opacity:.97;position:relative;z-index:1}
+  .code-cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;position:relative;z-index:1}
+  .code-card{background:rgba(255,255,255,.96);color:var(--ink);border-radius:24px;padding:20px 26px;min-width:min(260px,100%);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+  .code-card .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:2rem;font-weight:900;letter-spacing:.14em;margin-bottom:14px}
+  .code-card button{border:0;cursor:pointer;font-family:inherit;font-weight:900;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--purple),var(--blue));padding:12px 26px;border-radius:999px;box-shadow:0 10px 24px rgba(80,40,200,.35)}
+  .code-card button:active{transform:scale(.97)}
 </style>
 </head>
 <body id="top">
@@ -135,6 +146,23 @@
       <div><b id="statPrompts">20</b>Prompts</div>
       <div><b id="statCats">11</b>Categories</div>
       <div><b>100%</b>Copy-Paste Ready</div>
+    </div>
+  </div>
+</section>
+
+<section class="invite" aria-label="Muse AI invitation codes">
+  <div class="invite-inner">
+    <h2>🎁 Muse AI Invitation Codes — Join Muse AI Free</h2>
+    <p>Use one of these Muse AI invitation codes when you join Muse AI. Copy a Muse invite code below, then in the Muse app go to Settings &gt; Redeem referral code and enter it (available in the first 48 hours after joining). On muse.ai: Settings &gt; General &gt; Usage &gt; Redeem invite code. This Muse AI referral code is free to use.</p>
+    <div class="code-cards">
+      <div class="code-card">
+        <div class="code">TGOO79</div>
+        <button type="button" onclick="copyCode('TGOO79', this)">📋 Copy Code</button>
+      </div>
+      <div class="code-card">
+        <div class="code">1RYD4C</div>
+        <button type="button" onclick="copyCode('1RYD4C', this)">📋 Copy Code</button>
+      </div>
     </div>
   </div>
 </section>
@@ -385,6 +413,25 @@ async function copyPrompt(text, btn){
   btn.classList.add('copied');
   showToast('Prompt copied! ✅');
   setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1800);
+}
+
+async function copyCode(code, btn){
+  try{
+    await navigator.clipboard.writeText(code);
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = code;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  const old = btn.textContent;
+  btn.textContent = 'Copied ✅';
+  showToast('Invitation code copied! ✅');
+  setTimeout(() => { btn.textContent = old; }, 1800);
 }
 
 function render(){
