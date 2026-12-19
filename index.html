@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt Master — AI Video Prompts Daily</title>
+<meta name="description" content="Prompt Master — Daily AI Video Prompts. Copy, Paste, Create. Funny animal, baby goat, monkey comedy, horror, anime, cartoon and more original copy-paste ready prompts.">
+<meta name="keywords" content="AI video prompts, prompt master, funny animal prompts, baby goat prompts, monkey comedy, horror prompts, anime prompts, copy paste prompts">
+<meta property="og:title" content="Prompt Master — AI Video Prompts Daily">
+<meta property="og:description" content="Daily AI Video Prompts — Copy, Paste, Create. All categories, copy-paste ready.">
+<meta property="og:type" content="website">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --purple:#7c3aed;--blue:#2563eb;--cyan:#06b6d4;
+    --ink:#17142b;--muted:#6b6785;--bg:#f4f3fb;--card:#ffffff;
+    --radius:26px;--shadow:0 10px 30px rgba(80,60,180,.13);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:84px}
+  a{color:inherit;text-decoration:none}
+  /* App bar */
+  .appbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 4px 20px rgba(80,60,180,.10)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.2rem;letter-spacing:.2px}
+  .brand .logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:1.15rem;background:linear-gradient(135deg,var(--purple),var(--blue),var(--cyan));box-shadow:var(--shadow)}
+  .brand small{display:block;font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+  .topnav{display:flex;gap:8px}
+  .topnav a{padding:8px 16px;border-radius:999px;font-weight:700;font-size:.9rem;background:#efecff;color:var(--purple)}
+  .topnav a:hover{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff}
+  /* Hero */
+  .hero{margin:18px auto 0;max-width:1120px;padding:0 16px}
+  .hero-inner{border-radius:32px;padding:42px 26px 34px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--purple) 0%,var(--blue) 55%,var(--cyan) 100%);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hero-inner::after{content:"";position:absolute;inset:auto -60px -110px auto;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.16)}
+  .hero h1{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.15;font-weight:900;position:relative;z-index:1}
+  .hero p{margin:12px auto 22px;max-width:640px;opacity:.95;position:relative;z-index:1}
+  .searchbar{position:relative;z-index:1;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;background:#fff;border-radius:999px;padding:6px 6px 6px 20px;box-shadow:0 12px 28px rgba(20,10,80,.25)}
+  .searchbar span{font-size:1.05rem}
+  .searchbar input{flex:1;border:0;outline:0;font-size:1rem;font-family:inherit;color:var(--ink);background:transparent;min-width:0}
+  .searchbar button{border:0;cursor:pointer;color:#fff;font-weight:800;font-family:inherit;padding:11px 22px;border-radius:999px;background:linear-gradient(135deg,var(--purple),var(--blue))}
+  .stats{position:relative;z-index:1;display:flex;justify-content:center;gap:26px;margin-top:22px;font-size:.85rem;font-weight:700;flex-wrap:wrap}
+  .stats b{display:block;font-size:1.25rem}
+  /* Category chips */
+  .chips-wrap{max-width:1120px;margin:22px auto 0;padding:0 16px}
+  .chips{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:2px solid #e4e0ff;background:#fff;color:var(--ink);font-family:inherit;font-weight:800;font-size:.9rem;padding:10px 18px;border-radius:999px;cursor:pointer;box-shadow:0 4px 14px rgba(80,60,180,.08);transition:.2s}
+  .chip:hover{border-color:var(--purple);color:var(--purple)}
+  .chip.active{background:linear-gradient(135deg,var(--purple),var(--blue));border-color:transparent;color:#fff}
+  /* Cards */
+  main{max-width:1120px;margin:0 auto;padding:8px 16px 10px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 2px 14px}
+  .section-head h2{font-size:1.35rem;font-weight:900}
+  .count{color:var(--muted);font-weight:700;font-size:.9rem;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1024px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cat{font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);background:#efecff;padding:6px 12px;border-radius:999px}
+  .num{color:#b9b4d6;font-weight:900}
+  .card h3{font-size:1.08rem;line-height:1.35;font-weight:900}
+  .prompt{background:#f7f6ff;border:1px dashed #cfc8f5;border-radius:18px;padding:14px;font-size:.9rem;color:#3d3860;flex:1;white-space:pre-wrap;word-break:break-word}
+  .copy-btn{border:0;cursor:pointer;color:#fff;font-family:inherit;font-weight:900;font-size:.95rem;padding:13px;border-radius:999px;background:linear-gradient(135deg,var(--purple),var(--blue));box-shadow:0 8px 20px rgba(90,70,220,.30);transition:.2s}
+  .copy-btn:hover{filter:brightness(1.08)}
+  .copy-btn.copied{background:linear-gradient(135deg,#059669,#10b981)}
+  .empty{display:none;text-align:center;color:var(--muted);font-weight:700;padding:44px 16px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
+  /* About */
+  .about{max-width:1120px;margin:34px auto 0;padding:0 16px}
+  .about-inner{background:#fff;border-radius:32px;padding:34px 26px;box-shadow:var(--shadow);text-align:center}
+  .about h2{font-size:1.5rem;font-weight:900;margin-bottom:12px}
+  .about p{color:var(--muted);max-width:720px;margin:0 auto 10px}
+  .about .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+  .about .tags span{background:#efecff;color:var(--purple);font-weight:800;font-size:.82rem;padding:7px 14px;border-radius:999px}
+  footer{text-align:center;color:var(--muted);font-weight:700;padding:34px 16px 8px;font-size:.92rem}
+  /* Bottom navigation (Android app style) */
+  .bottomnav{display:none}
+  @media(max-width:700px){
+    body{padding-bottom:96px}
+    .topnav{display:none}
+    .bottomnav{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;justify-content:space-around;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-radius:26px;box-shadow:0 14px 36px rgba(40,25,120,.25);padding:10px 6px}
+    .bottomnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;font-weight:800;color:var(--muted);padding:4px 14px;border-radius:16px}
+    .bottomnav a .ico{font-size:1.25rem;line-height:1}
+    .bottomnav a.active{color:var(--purple);background:#efecff}
+  }
+  @media(min-width:701px){body{padding-bottom:24px}}
+  .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);z-index:70;background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.25s}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body id="top">
+
+<header class="appbar">
+  <a class="brand" href="#top">
+    <span class="logo">✨</span>
+    <span>Prompt Master<small>AI Video Prompts</small></span>
+  </a>
+  <nav class="topnav">
+    <a href="#top">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Prompt Master — AI Video Prompts Daily</h1>
+    <p>Daily AI Video Prompts — Copy, Paste, Create. Funny animal, baby goat, monkey comedy, horror, anime, cartoon and more. Every prompt is original and copy-paste ready.</p>
+    <div class="searchbar">
+      <span>🔍</span>
+      <input id="search" type="search" placeholder="Search prompts… monkey, goat, horror" aria-label="Search prompts">
+      <button type="button" id="searchBtn">Search</button>
+    </div>
+    <div class="stats">
+      <div><b id="statPrompts">20</b>Prompts</div>
+      <div><b>10</b>Categories</div>
+      <div><b>100%</b>Copy-Paste Ready</div>
+    </div>
+  </div>
+</section>
+
+<div class="chips-wrap" id="categories">
+  <div class="chips" id="chips" role="tablist" aria-label="Prompt categories"></div>
+</div>
+
+<main>
+  <div class="section-head">
+    <h2 id="gridTitle">All Prompts</h2>
+    <span class="count" id="resultCount"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">No prompts found. Try another word or category. 🔍</div>
+</main>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <h2>About Prompt Master</h2>
+    <p>Prompt Master is all about AI video prompts in all categories — funny animals, baby goats, monkey comedy, horror, anime, cartoon, nature, kids &amp; family, comedy and historical scenes.</p>
+    <p>Har prompt original hai aur copy-paste ready hai. Bas prompt copy karo, apne AI video tool mein paste karo, aur video banao.</p>
+    <div class="tags" id="aboutTags"></div>
+  </div>
+</section>
+
+<footer>© Prompt Master — AI Video Prompts Daily<br>Daily AI Video Prompts — Copy, Paste, Create.</footer>
+
+<nav class="bottomnav" aria-label="Mobile navigation">
+  <a href="#top" class="active"><span class="ico">🏠</span>Home</a>
+  <a href="#categories"><span class="ico">🗂️</span>Categories</a>
+  <a href="#about"><span class="ico">ℹ️</span>About</a>
+</nav>
+
+<div class="toast" id="toast">Prompt copied! ✅</div>
+
+<script>
+const CATEGORIES = [
+  "Funny Animal","Baby Goat","Monkey Comedy","Horror","Anime",
+  "Cartoon","Nature & Wildlife","Kids & Family","Comedy & Entertainment","Historical"
+];
+
+/* All prompts below are original, written for Prompt Master. */
+const PROMPTS = [
+  // Funny Animal
+  {cat:"Funny Animal",title:"Cat vs Cucumber Surprise in the Kitchen",
+   text:"Raw smartphone capture, real camera footage, vertical 9:16, bright kitchen daylight. Camera a bit far away, wide shot, whole scene visible, no zoom, no close-ups, no cuts, no text, no watermark. Exactly one orange cat walks to its food bowl, notices a green cucumber placed behind it, jumps straight up in surprise, lands safely on all fours, then slowly pats the cucumber with one paw while the owner laughs off-camera. Natural kitchen sounds and laughter, no spoken dialogue. Gentle funny comedy, nobody is hurt."},
+  {cat:"Funny Animal",title:"Dog Steals the Picnic Sandwich",
+   text:"Raw smartphone capture, real camera footage, vertical 9:16, sunny park picnic. Camera a bit far away, wide shot, entire picnic blanket and all people visible, no zoom, no cuts, no text, no watermark. Exactly one small white dog sits politely watching, then quickly grabs one sandwich from the edge of the blanket and trots away proudly with its tail wagging while the family laughs and claps. Real park sounds and laughter, no spoken dialogue. Pure gentle comedy, zero harm."},
+
+  // Baby Goat
+  {cat:"Baby Goat",title:"Three Tiny Baby Goats Jump for Leaves",
+   text:"Raw smartphone capture, real camera footage, vertical 9:16, green farmyard meadow, natural daylight. Camera a bit far away, wide shot the whole time, entire scene visible, no zoom, no close-ups, no cuts, no text, no watermark. A young boy holds a leafy green branch high in his hand. Exactly three TINY baby goats, one white, one brown, one light tan, very small, no bigger than a small puppy, jump up one by one, each eats one leaf and lands safely on the grass. Only three baby goats in the whole video, never a fourth. Real meadow sounds, goat bleating and boy laughing, no spoken dialogue."},
+  {cat:"Baby Goat",title:"Baby Goat on the Shepherd Boy's Shoulder",
+   text:"Raw unedited handheld iPhone smartphone video, vertical 9:16, beautiful green meadow, natural daylight. Camera a bit far away, wide shot, whole scene visible, no zoom, no close-ups, no cuts, no text, no watermark. A young shepherd boy in beautiful colorful traditional clothes holds a shepherd stick while two mother goats graze peacefully. Exactly two TINY baby goats, one white and one brown, play near his feet, then the white baby goat climbs up and sits on the boy's shoulder while he smiles happily. Real meadow sounds and gentle bleating, no spoken dialogue."},
+
+  // Monkey Comedy
+  {cat:"Monkey Comedy",title:"Monkey Copies the Boy's Backflip",
+   text:"Raw unedited handheld iPhone smartphone video, vertical 9:16, Korean public park with people and signage in the background, natural daylight. Camera a bit far away, wide shot, whole scene visible, no zoom, no close-ups, no cuts, no text overlay, no watermark. A young boy does a clean backflip on the grass and lands safely on his feet. Exactly one brown monkey sitting nearby watches him carefully, then copies him with its own backflip and lands safely while the boy claps and laughs. Real park sounds, laughter and clapping, no spoken dialogue."},
+  {cat:"Monkey Comedy",title:"Monkey Kung Fu Teacher of Dogs and Kittens",
+   text:"Raw unedited handheld iPhone smartphone video, vertical 9:16, green park courtyard, natural daylight. Camera a bit far away, wide shot, entire training scene visible, no zoom, no close-ups, no cuts, no text, no watermark. Exactly one monkey in a small Kung Fu outfit acts as a strict master, demonstrating slow arm movements and a crane pose. Exactly two friendly dogs and exactly three tiny kittens stand in a row like students and copy the movements clumsily, raising their paws and wobbling. Zero contact, nobody is hit, pure funny comedy. Real park sounds and laughter, no spoken dialogue."},
+
+  // Horror
+  {cat:"Horror",title:"Flashlight Finds Something in the Cave",
+   text:"Raw handheld iPhone smartphone POV video, vertical 9:16, pitch-dark rocky cave at night, harsh LED phone flashlight, heavy low-light grain, single continuous uncut take, no music, no text, no watermark. The cameraman stays far back and shines the flashlight inside. The beam catches a small strange creature with very big eyes and long wild hair sitting with its two tiny babies, all wearing tree leaves. The babies squeak and scramble into the shadows, the creature hisses and runs toward the camera without touching it, and the cameraman turns and runs out toward the bright cave exit. Only the cameraman speaks, in English: \"What is that?\" The creature makes no dialogue, only hissing sounds."},
+  {cat:"Horror",title:"Glowing Orb Over the Pine Forest",
+   text:"Single continuous uncut raw handheld iPhone POV video, vertical 9:16, pitch-dark pine forest at night, heavy low-light grain, no music, no text, no watermark. A glowing pale white-blue sphere hovers silently between the pine trees, drifting slowly with no sound. The cameraman whispers, \"That's not a drone... there is zero sound.\" The orb pulses brighter, then darts upward leaving a light streak and vanishes into the sky, leaving the forest dark again. Real night forest sounds and breathing only."},
+
+  // Anime
+  {cat:"Anime",title:"Shonen Ninja on the Sunset Cliff",
+   text:"2D classic shonen anime style, hand-drawn cel-shading, vertical 9:16, dramatic sunset sky over a rocky valley, wind blowing dust and fallen leaves, no text, no subtitles, no watermark. Low-angle wide shot slowly pushing in toward a spiky-haired young ninja in an orange-and-black jacket standing bruised on a cliff edge, clenching his fists, headband tails whipping in the wind. Cut to a dramatic Dutch-angle close-up, eyes narrowing with fierce determination, subtle speed lines behind him, howling wind and tense taiko drums building up."},
+  {cat:"Anime",title:"Magical Girl Transforms Under Cherry Blossoms",
+   text:"Bright 2D shoujo anime style, clean cel-shading, vertical 9:16, soft spring morning in a Japanese park, pink cherry blossom petals falling, no text, no subtitles, no watermark. A cheerful schoolgirl with twin-tails raises a glowing star wand, ribbons of light swirl around her in a sparkling transformation sequence, her uniform changing into a pastel magical outfit with a big bow. She lands in a confident pose, petals bursting around her, cheerful orchestral music and soft chime sounds."},
+
+  // Cartoon
+  {cat:"Cartoon",title:"Bean-Head Friends and the Runaway Ice Cream Cart",
+   text:"Flat 2D cartoon animation, bold outlines, bright colors, vertical 9:16, sunny cartoon street, no text, no watermark. Two round bean-head cartoon friends chase a runaway ice cream cart rolling slowly down a gentle hill. The cart stops safely against a pile of soft cushions, ice cream cones pop into the air, and both friends catch one each and celebrate with a happy dance. Bouncy cartoon music and funny boing sounds, no dialogue."},
+  {cat:"Cartoon",title:"Tiny Robot Learns to Dance",
+   text:"Cute 3D cartoon animation, soft lighting, vertical 9:16, cozy colorful room, no text, no watermark. A tiny round white robot with big glowing eyes watches a music box play, tilts its head, then starts dancing with clumsy spins and happy arm waves. Its little wheels squeak in rhythm, confetti hearts float up, and it ends with a proud bow. Cheerful electronic music, no dialogue."},
+
+  // Nature & Wildlife
+  {cat:"Nature & Wildlife",title:"Baby Elephant's First Mud Bath",
+   text:"Raw smartphone capture, real camera footage, vertical 9:16, golden savanna morning light. Camera far away, wide shot, whole scene visible, no zoom, no cuts, no text, no watermark. Exactly one baby elephant walks to a muddy waterhole beside its mother, sprays mud over its own back with its trunk, slips gently onto its side in the soft mud, rolls happily, then stands up covered in mud while the mother flaps her ears. Real savanna sounds, birds and gentle elephant rumbles, no spoken dialogue."},
+  {cat:"Nature & Wildlife",title:"Penguins Sliding Down the Snow Hill",
+   text:"Raw smartphone capture, real camera footage, vertical 9:16, bright snowy Antarctic shore. Camera a bit far away, wide shot, whole snow hill visible, no zoom, no cuts, no text, no watermark. Exactly five penguins waddle to the top of a small snow hill one by one, flop onto their bellies and slide down like a playground slide, landing softly in the snow and shaking themselves off. Real wind and penguin calls, no spoken dialogue. Cute and peaceful."},
+
+  // Kids & Family
+  {cat:"Kids & Family",title:"Brother and Sister Bottle-Feed Baby Goats",
+   text:"Raw smartphone capture, real camera footage, vertical 9:16, green backyard, natural daylight. Camera a bit far away, wide shot, whole scene visible, no zoom, no close-ups, no cuts, no text, no watermark. A young brother and his little sister sit on the grass, each holding a milk bottle. Exactly two TINY baby goats, one white and one brown, drink happily from the bottles, tails wagging fast, while both children smile and laugh. Only two baby goats in the whole video, never a third. Real backyard sounds and happy laughter, no spoken dialogue."},
+  {cat:"Kids & Family",title:"Kids Build a Cardboard Rocket",
+   text:"Raw smartphone capture, real camera footage, vertical 9:16, bright living room, natural window light. Camera a bit far away, wide shot, whole room scene visible, no zoom, no cuts, no text, no watermark. A brother and sister build a big cardboard rocket together, paint silver stars on it, climb inside with paper astronaut helmets, count down with their fingers, and pretend to blast off while their parents clap and laugh. Real home sounds and laughter, no spoken dialogue needed."},
+
+  // Comedy & Entertainment
+  {cat:"Comedy & Entertainment",title:"Barber Monkey Gives a Funny Haircut",
+   text:"Raw smartphone capture, real camera footage, vertical 9:16, small barbershop, bright indoor light. Camera a bit far away, wide shot, whole shop scene visible, no zoom, no cuts, no text, no watermark. Exactly one monkey wearing a barber apron carefully shaves only the middle strip of a seated man's hair, leaving the sides untouched. The man looks in the mirror, touches his head in shock, then bursts out laughing while two more monkeys on the side chairs clap and laugh. Real barbershop sounds and laughter, no spoken dialogue, nobody is hurt."},
+  {cat:"Comedy & Entertainment",title:"Grandpa Tries the Dance Challenge",
+   text:"Raw smartphone capture, real camera footage, vertical 9:16, family living room, warm evening light. Camera a bit far away, wide shot, whole room visible, no zoom, no cuts, no text, no watermark. A cheerful grandpa in a sweater watches his grandchildren dance, then joins in with his own funny old-style moves, spinning slowly and pointing at the camera while the whole family laughs and claps along. Upbeat family-friendly music and real laughter, no spoken dialogue."},
+
+  // Historical
+  {cat:"Historical",title:"Ancient Market Morning in a Stone City",
+   text:"Cinematic realistic video, vertical 9:16, golden sunrise over an ancient stone city, no modern objects, no text, no watermark. Camera slowly moves through a busy historical market: merchants in period robes arrange pottery, spices and woven cloth, children carry baskets of bread, donkeys wait beside wooden carts, and temple bells ring in the distance. Warm morning light, dust in the sunbeams, realistic crowd sounds and market chatter, no clear dialogue."},
+  {cat:"Historical",title:"Old Lighthouse Keeper Lights the Lamp",
+   text:"Cinematic realistic video, vertical 9:16, stormy dusk on a rocky coast in the 1800s, no modern objects, no text, no watermark. An old lighthouse keeper in a long coat climbs the spiral stone stairs carrying an oil lamp, reaches the top as waves crash below, lights the great rotating lamp, and watches its beam sweep across the dark sea toward a distant sailing ship. Real wind, waves and creaking wood sounds, no spoken dialogue."}
+];
+
+const grid = document.getElementById('grid');
+const chipsBox = document.getElementById('chips');
+const searchInput = document.getElementById('search');
+const emptyBox = document.getElementById('empty');
+const resultCount = document.getElementById('resultCount');
+const gridTitle = document.getElementById('gridTitle');
+const toast = document.getElementById('toast');
+let activeCategory = 'All';
+
+document.getElementById('statPrompts').textContent = PROMPTS.length;
+
+/* Build category chips */
+['All', ...CATEGORIES].forEach(name => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (name === 'All' ? ' active' : '');
+  b.textContent = name === 'All' ? '✨ All' : name;
+  b.dataset.category = name;
+  b.addEventListener('click', () => {
+    activeCategory = name;
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.category === name));
+    render();
+  });
+  chipsBox.appendChild(b);
+});
+
+/* About tags */
+const aboutTags = document.getElementById('aboutTags');
+CATEGORIES.forEach(name => {
+  const s = document.createElement('span');
+  s.textContent = name;
+  aboutTags.appendChild(s);
+});
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+async function copyPrompt(text, btn){
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  const old = btn.textContent;
+  btn.textContent = 'Copied ✅';
+  btn.classList.add('copied');
+  showToast('Prompt copied! ✅');
+  setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1800);
+}
+
+function render(){
+  const q = searchInput.value.trim().toLowerCase();
+  const list = PROMPTS.filter(p => {
+    const inCat = activeCategory === 'All' || p.cat === activeCategory;
+    const inSearch = !q || (p.title + ' ' + p.cat + ' ' + p.text).toLowerCase().includes(q);
+    return inCat && inSearch;
+  });
+
+  gridTitle.textContent = activeCategory === 'All' ? 'All Prompts' : activeCategory + ' Prompts';
+  resultCount.textContent = list.length + (list.length === 1 ? ' prompt' : ' prompts');
+  grid.innerHTML = '';
+  emptyBox.style.display = list.length ? 'none' : 'block';
+
+  list.forEach((p, i) => {
+    const card = document.createElement('article');
+    card.className = 'card';
+
+    const top = document.createElement('div');
+    top.className = 'card-top';
+    const cat = document.createElement('span');
+    cat.className = 'cat';
+    cat.textContent = p.cat;
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = '#' + String(i + 1).padStart(2, '0');
+    top.append(cat, num);
+
+    const h = document.createElement('h3');
+    h.textContent = p.title;
+
+    const block = document.createElement('div');
+    block.className = 'prompt';
+    block.textContent = p.text;
+
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.type = 'button';
+    btn.textContent = '📋 Copy Prompt';
+    btn.addEventListener('click', () => copyPrompt(p.text, btn));
+
+    card.append(top, h, block, btn);
+    grid.appendChild(card);
+  });
+}
+
+searchInput.addEventListener('input', render);
+document.getElementById('searchBtn').addEventListener('click', () => {
+  render();
+  document.getElementById('categories').scrollIntoView({behavior:'smooth'});
+});
+
+/* Bottom nav active state */
+document.querySelectorAll('.bottomnav a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.querySelectorAll('.bottomnav a').forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+
+render();
+</script>
+</body>
+</html>
