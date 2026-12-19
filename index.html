@@ -67,7 +67,7 @@
   .num{color:#b9b4d6;font-weight:900}
   .card h3{font-size:1.08rem;line-height:1.35;font-weight:900}
   .prompt{background:#f7f6ff;border:1px dashed #cfc8f5;border-radius:18px;padding:14px;font-size:.9rem;color:#3d3860;flex:1;white-space:pre-wrap;word-break:break-word}
-  .copy-btn{border:0;cursor:pointer;color:#fff;font-family:inherit;font-weight:900;font-size:.95rem;padding:13px;border-radius:999px;background:linear-gradient(135deg,var(--purple),var(--blue));box-shadow:0 8px 20px rgba(90,70,220,.30);transition:.2s}
+  .copy-btn{display:block;width:100%;border:0;cursor:pointer;color:#fff;font-family:inherit;font-weight:900;font-size:1.05rem;padding:16px;border-radius:999px;letter-spacing:.02em;background:linear-gradient(135deg,var(--purple),var(--blue));box-shadow:0 8px 20px rgba(90,70,220,.30);transition:.2s}
   .copy-btn:hover{filter:brightness(1.08)}
   .copy-btn.copied{background:linear-gradient(135deg,#059669,#10b981)}
   .empty{display:none;text-align:center;color:var(--muted);font-weight:700;padding:44px 16px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -115,7 +115,7 @@
   .code-cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;position:relative;z-index:1}
   .code-card{background:rgba(255,255,255,.96);color:var(--ink);border-radius:24px;padding:20px 26px;min-width:min(260px,100%);box-shadow:0 14px 34px rgba(0,0,0,.22)}
   .code-card .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:2rem;font-weight:900;letter-spacing:.14em;margin-bottom:14px}
-  .code-card button{border:0;cursor:pointer;font-family:inherit;font-weight:900;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--purple),var(--blue));padding:12px 26px;border-radius:999px;box-shadow:0 10px 24px rgba(80,40,200,.35)}
+  .code-card button{display:block;width:100%;border:0;cursor:pointer;font-family:inherit;font-weight:900;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--purple),var(--blue));padding:12px 26px;border-radius:999px;box-shadow:0 10px 24px rgba(80,40,200,.35)}
   .code-card button:active{transform:scale(.97)}
 </style>
 </head>
@@ -172,7 +172,7 @@
 </div>
 
 <main>
-<section aria-label="Trending AI video prompts">
+<section id="trendingSection" aria-label="Trending AI video prompts">
   <div class="section-head">
     <h2 class="trending-head">🔥 Trending Now — Viral AI Video Prompts</h2>
     <span class="count" id="trendingCount"></span>
@@ -180,7 +180,7 @@
   <div class="grid" id="trendingGrid"></div>
 </section>
 
-<section aria-label="Trending searches">
+<section id="searchSection" aria-label="Trending searches">
   <div class="section-head"><h2>🔎 Trending Searches</h2></div>
   <div class="search-tags" id="searchTags" style="max-width:1120px;margin:0 auto;padding:0 16px 8px"></div>
 </section>
@@ -315,6 +315,7 @@ const resultCount = document.getElementById('resultCount');
 const gridTitle = document.getElementById('gridTitle');
 const toast = document.getElementById('toast');
 let activeCategory = 'All';
+const norm = v => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
 
 document.getElementById('statPrompts').textContent = PROMPTS.length;
 document.getElementById('statCats').textContent = CATEGORIES.length;
@@ -327,8 +328,10 @@ document.getElementById('statCats').textContent = CATEGORIES.length;
   b.dataset.category = name;
   b.addEventListener('click', () => {
     activeCategory = name;
-    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.category === name));
+    searchInput.value = '';
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', norm(c.dataset.category) === norm(name)));
     render();
+    document.getElementById('gridTitle').scrollIntoView({behavior:'smooth', block:'start'});
   });
   chipsBox.appendChild(b);
 });
@@ -363,21 +366,11 @@ const TITLE_EMOJI = [
   ["Elephant","🐘💦"],["Penguins","🐧❄️"],["Bottle-Feed","🍼🐐"],["Rocket","🚀📦"],
   ["Barber","🐒💈"],["Grandpa","👴🕺"],["Market","🏺🌅"],["Lighthouse","🗼🌊"]
 ];
-const CAT_IMAGE = {
-  "Trending":"images/trending.webp",
-  "Monkey Comedy":"images/monkey.webp",
-  "Funny Animal":"images/monkey.webp",
-  "Comedy & Entertainment":"images/monkey.webp",
-  "Baby Goat":"images/goats.webp",
-  "Kids & Family":"images/goats.webp",
-  "Horror":"images/horror.webp",
-  "Anime":"images/horror.webp"
-};
-const ROTATE_IMAGES = ["images/trending.webp","images/monkey.webp","images/goats.webp","images/horror.webp"];
+/* One single image for every prompt card */
+const CARD_IMAGE = "images/trending.webp";
 function thumbFor(p){
   const st = CAT_STYLE[p.cat] || ["#7c3aed","#2563eb","✨"];
-  const hash = Math.abs([...p.title].reduce((a,c)=>a*31 + c.charCodeAt(0)|0, 7));
-  const src = CAT_IMAGE[p.cat] || ROTATE_IMAGES[hash % ROTATE_IMAGES.length];
+  const src = CARD_IMAGE;
   const alt = p.title + ' — ' + p.cat + ' AI video prompt thumbnail, Google Flow Veo 3 copy paste prompt';
   const div = document.createElement('div');
   div.className = 'thumb';
@@ -437,13 +430,16 @@ async function copyCode(code, btn){
 function render(){
   const q = searchInput.value.trim().toLowerCase();
   const list = PROMPTS.filter(p => {
-    const inCat = activeCategory === 'All' || p.cat === activeCategory;
+    const inCat = norm(activeCategory) === 'all' || norm(p.cat) === norm(activeCategory);
     const inSearch = !q || (p.title + ' ' + p.cat + ' ' + p.text).toLowerCase().includes(q);
     return inCat && inSearch;
   });
 
-  gridTitle.textContent = activeCategory === 'All' ? 'All AI Video Prompts — Google Flow & Veo 3 Copy Paste Prompts' : activeCategory + ' AI Video Prompts';
+  gridTitle.textContent = norm(activeCategory) === 'all' ? 'All AI Video Prompts — Google Flow & Veo 3 Copy Paste Prompts' : activeCategory + ' AI Video Prompts';
   resultCount.textContent = list.length + (list.length === 1 ? ' prompt' : ' prompts');
+  const showExtra = norm(activeCategory) === 'all';
+  document.getElementById('trendingSection').style.display = showExtra ? '' : 'none';
+  document.getElementById('searchSection').style.display = showExtra ? '' : 'none';
   grid.innerHTML = '';
   emptyBox.style.display = list.length ? 'none' : 'block';
 
